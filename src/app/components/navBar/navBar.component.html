@@ -1,0 +1,15 @@
+<header class="site-header" dir="rtl">
+  <a class="brand" routerLink="/" aria-label="عدسة، الرئيسية">
+    <span class="brand-logo image-logo"><img src="/favicon.png" alt="شعار عدسة"></span>
+    <span><b>عدسة</b><small>عالم التصوير الفوتوغرافي</small></span>
+  </a>
+  <nav class="main-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">الرئيسية</a>
+    <a routerLink="/blog" routerLinkActive="active">المدونة</a>
+    <a routerLink="/about" routerLinkActive="active">من نحن</a>
+  </nav>
+  <div class="header-actions">
+    <a class="button small-button" routerLink="/blog">ابدأ القراءة</a>
+    <a class="search-icon" routerLink="/blog" aria-label="ابحث">⌕</a>
+  </div>
+</header>

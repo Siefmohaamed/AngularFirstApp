@@ -1,0 +1,71 @@
+<main dir="rtl">
+  <section class="blog-hero">
+    <span class="eyebrow">▣　 مدونتنا</span>
+    <h1>استكشف <em>مقالاتنا</em></h1>
+    <p>اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث</p>
+  </section>
+  <section class="blog-section section-wrap">
+    <div class="toolbar">
+      <div class="search-box">
+        <span>⌕</span
+        ><input
+          aria-label="ابحث في المقالات"
+          placeholder="ابحث في المقالات..."
+          [value]="query()"
+          (input)="search($event)"
+        />
+      </div>
+      <div class="filters">
+        <button [class.selected]="category() === 'الكل'" (click)="filter('الكل')">
+          جميع المقالات
+        </button>
+        @for (cat of categories; track cat) {
+          <button [class.selected]="category() === cat" (click)="filter(cat)">{{ cat }}</button>
+        }
+      </div>
+    </div>
+    <div class="results-line">
+      <span
+        >عرض <b>{{ filtered.length }}</b> مقالات</span
+      >
+      <div class="view-toggle">
+        <button [class.chosen]="view() === 'grid'" (click)="view.set('grid')">▦</button
+        ><button [class.chosen]="view() === 'list'" (click)="view.set('list')">☰</button>
+      </div>
+    </div>
+    <div class="post-grid" [class.list-view]="view() === 'list'">
+      @for (post of visible; track post.id) {
+        <a class="post-card" [routerLink]="['/blog', post.slug]"
+          ><div class="post-image">
+            <img [src]="post.image" [alt]="post.title" /><span class="tag">{{
+              post.category
+            }}</span>
+          </div>
+          <div class="post-copy">
+            <div class="post-meta">◷ {{ post.readTime }}　•　{{ date(post.date) }}</div>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.excerpt }}</p>
+            <div class="author">
+              <img [src]="post.author.avatar" [alt]="post.author.name" /><span
+                ><b>{{ post.author.name }}</b
+                ><small>{{ post.author.role }}</small></span
+              ><span class="card-arrow">‹</span>
+            </div>
+          </div></a
+        >
+      } @empty {
+        <div class="empty-state">
+          <h2>لا توجد مقالات مطابقة</h2>
+          <p>جرّب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً.</p>
+        </div>
+      }
+    </div>
+    <div class="pagination" [hidden]="!filtered.length">
+      <button (click)="changePage(page() - 1)" [disabled]="page() === 1">‹</button>
+      @for (n of pages; track n) {
+        <button [class.current]="page() === n" (click)="changePage(n)">{{ n }}</button>
+      }
+      <button (click)="changePage(page() + 1)" [disabled]="page() === pageCount">›</button>
+    </div>
+  </section>
+</main>
